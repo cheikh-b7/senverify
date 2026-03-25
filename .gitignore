@@ -1,0 +1,31 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# Uploads & modèles IA
+backend/uploads/*
+backend/models/*
+!backend/uploads/.gitkeep
+!backend/models/.gitkeep
+
+# Base de données
+*.db
+*.sqlite
+
+# Logs
+*.log
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

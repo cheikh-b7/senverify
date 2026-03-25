@@ -1,0 +1,85 @@
+﻿.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  letter-spacing: .01em;
+  position: relative;
+  overflow: hidden;
+}
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn:active:not(:disabled) { transform: scale(.98); }
+
+.sm  { padding: 7px 14px;  font-size: .8125rem; }
+.md  { padding: 10px 20px; font-size: .9375rem; }
+.lg  { padding: 13px 28px; font-size: 1rem; }
+.full { width: 100%; }
+
+.primary {
+  background: var(--green-500);
+  color: #fff;
+  box-shadow: var(--shadow-green);
+}
+.primary:hover:not(:disabled) {
+  background: var(--green-600);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(0,133,90,.35);
+}
+
+.secondary {
+  background: var(--green-50);
+  color: var(--green-700);
+  border: 1.5px solid var(--green-100);
+}
+.secondary:hover:not(:disabled) { background: var(--green-100); }
+
+.outline {
+  background: transparent;
+  color: var(--green-500);
+  border: 1.5px solid var(--green-500);
+}
+.outline:hover:not(:disabled) { background: var(--green-50); }
+
+.ghost {
+  background: transparent;
+  color: var(--gray-600);
+  border: 1.5px solid var(--gray-200);
+}
+.ghost:hover:not(:disabled) { background: var(--gray-100); color: var(--gray-800); }
+
+.danger {
+  background: var(--red-500);
+  color: #fff;
+}
+.danger:hover:not(:disabled) { background: var(--red-600); }
+
+.gold {
+  background: var(--gold-500);
+  color: #fff;
+  box-shadow: var(--shadow-gold);
+}
+.gold:hover:not(:disabled) { background: var(--gold-600); }
+
+.dark {
+  background: var(--gray-900);
+  color: #fff;
+}
+.dark:hover:not(:disabled) { background: var(--gray-800); }
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+.icon { display: flex; align-items: center; font-size: 1.1em; }

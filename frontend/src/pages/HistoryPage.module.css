@@ -1,0 +1,80 @@
+﻿.page { padding: 32px; max-width: 1300px; margin: 0 auto; }
+
+.header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px; gap: 16px;
+}
+.header h1 { margin: 0 0 4px; }
+.header p  { color: var(--gray-500); margin: 0; font-size: .9375rem; }
+
+.filters {
+  display: flex; gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap; align-items: center;
+}
+.searchWrap {
+  display: flex; align-items: center; gap: 8px;
+  flex: 1; min-width: 220px;
+  background: var(--white);
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  padding: 0 14px;
+  transition: var(--transition);
+}
+.searchWrap:focus-within {
+  border-color: var(--green-500);
+  box-shadow: 0 0 0 3px rgba(0,133,90,.08);
+}
+.searchIcon { color: var(--gray-400); flex-shrink: 0; }
+.searchWrap input {
+  border: none; background: none;
+  padding: 9px 0; flex: 1;
+  box-shadow: none; outline: none;
+}
+.filterGroup {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--gray-400);
+}
+.filterGroup select { width: auto; padding: 9px 12px; }
+
+.tableCard {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.table { width: 100%; border-collapse: collapse; }
+.table th {
+  text-align: left; padding: 12px 16px;
+  font-size: .75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .05em;
+  color: var(--gray-400);
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+}
+.table tbody tr {
+  border-bottom: 1px solid var(--gray-100);
+  transition: var(--transition);
+}
+.table tbody tr:last-child { border-bottom: none; }
+.table tbody tr:hover { background: var(--gray-50); }
+.table td { padding: 12px 16px; vertical-align: middle; }
+
+.fileCell { display: flex; flex-direction: column; gap: 2px; }
+.filename { font-weight: 600; font-size: .875rem; color: var(--gray-800); }
+.hash { font-size: .7rem; font-family: monospace; color: var(--gray-400); }
+.score { font-weight: 700; color: var(--green-600); font-size: .875rem; }
+.mono  { font-family: monospace; font-size: .8125rem; color: var(--gray-500); }
+.date  { font-size: .8125rem; color: var(--gray-400); white-space: nowrap; }
+
+.loadingList { display: flex; flex-direction: column; gap: 2px; padding: 16px; }
+.skRow { height: 56px; }
+
+.empty {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 8px;
+  padding: 60px 24px; font-size: 2rem;
+}
+.empty p { font-size: .9375rem; color: var(--gray-400); margin: 0; }

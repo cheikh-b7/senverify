@@ -1,0 +1,62 @@
+﻿:root {
+  --green-50:  #e6f4ee;
+  --green-100: #b3dfc8;
+  --green-200: #80caa2;
+  --green-400: #1a9e5c;
+  --green-500: #00855A;
+  --green-600: #006b48;
+  --green-700: #005238;
+  --green-800: #003a28;
+
+  --gold-400:  #f0c040;
+  --gold-500:  #d4a017;
+  --gold-600:  #b8860b;
+
+  --red-400:   #f87171;
+  --red-500:   #ef4444;
+  --red-600:   #dc2626;
+
+  --orange-400: #fb923c;
+  --orange-500: #f97316;
+
+  --gray-50:   #f8fafc;
+  --gray-100:  #f1f5f9;
+  --gray-200:  #e2e8f0;
+  --gray-300:  #cbd5e1;
+  --gray-400:  #94a3b8;
+  --gray-500:  #64748b;
+  --gray-600:  #475569;
+  --gray-700:  #334155;
+  --gray-800:  #1e293b;
+  --gray-900:  #0f172a;
+
+  --white: #ffffff;
+
+  --bg-page:    #f0f4f8;
+  --bg-surface: #ffffff;
+  --bg-dark:    #0a1628;
+  --bg-dark-2:  #111d35;
+  --bg-dark-3:  #162040;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body:    'Outfit', sans-serif;
+
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  --shadow-sm:    0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:    0 4px 16px rgba(0,0,0,.08);
+  --shadow-lg:    0 10px 40px rgba(0,0,0,.12);
+  --shadow-xl:    0 20px 60px rgba(0,0,0,.16);
+  --shadow-green: 0 4px 20px rgba(0,133,90,.3);
+  --shadow-gold:  0 4px 20px rgba(212,160,23,.3);
+
+  --transition: all .2s ease;
+  --transition-slow: all .4s cubic-bezier(.4,0,.2,1);
+
+  --sidebar-width: 260px;
+  --navbar-height: 64px;
+}

@@ -1,0 +1,11 @@
+.docList { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.docChip { padding: 6px 14px; border-radius: var(--radius-full); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: rgba(255,255,255,.65); font-size: .8125rem; font-weight: 500; }
+
+.infoBox { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.infoItem { display: flex; align-items: flex-start; gap: 12px; }
+.infoItem span { font-size: 1.375rem; flex-shrink: 0; }
+.infoItem strong { display: block; color: rgba(255,255,255,.85); font-size: .9375rem; margin-bottom: 2px; }
+.infoItem p { color: rgba(255,255,255,.45); font-size: .8125rem; margin: 0; }
+
+.roleBadge { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--green-50); border: 1px solid var(--green-200); border-radius: var(--radius-md); font-size: .875rem; color: var(--green-700); }
+.roleBadge strong { font-weight: 700; }
