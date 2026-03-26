@@ -1,93 +1,203 @@
+// frontend/src/pages/RegisterPage.jsx
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useAuthStore } from "../store/authStore"
 import { Button } from "../components/ui/Button"
 import toast, { Toaster } from "react-hot-toast"
-import { MdVerified, MdArrowBack } from "react-icons/md"
-import styles from "./LoginPage.module.css"
-import styles2 from "./RegisterPage.module.css"
+import { MdVerified, MdEmail, MdLock, MdArrowBack, MdVisibility, MdVisibilityOff, MdPerson, MdBusiness, MdPersonAdd } from "react-icons/md"
+import styles from "./RegisterPage.module.css"
 
 export function RegisterPage() {
   const { register } = useAuthStore()
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
-  const [form, setForm] = useState({email:"",full_name:"",password:"",organization:""})
-  const set = (k) => (e) => setForm((f) => ({...f,[k]:e.target.value}))
+  const [showPassword, setShowPassword] = useState(false)
+  const [formData, setFormData] = useState({
+    email: "",
+    full_name: "",
+    password: "",
+    organization: ""
+  })
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    })
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
     try {
-      await register({ ...form, role: "client" })
-      toast.success("Compte cree ! Connectez-vous.")
+      await register({ ...formData, role: "client" })
+      toast.success("Compte créé avec succès ! Connectez-vous.")
       navigate("/login")
-    } catch (err) {
-      toast.error(err.response?.data?.detail || "Erreur inscription")
-    } finally { setLoading(false) }
+    } catch (error) {
+      toast.error(error.response?.data?.detail || "Erreur lors de l'inscription")
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
     <div className={styles.page}>
       <Toaster position="top-right" />
-      <div className={styles.left}>
-        <div className={styles.leftContent}>
-          <Link to="/" className={styles.backBtn}>
-            <MdArrowBack size={16} />
-            <span>Retour a l accueil</span>
+      
+      <div className={styles.container}>
+        <div className={styles.leftPanel}>
+          <Link to="/" className={styles.backLink}>
+            <MdArrowBack size={18} />
+            Retour à l'accueil
           </Link>
+          
           <div className={styles.brand}>
-            <div className={styles.brandIcon}><MdVerified size={28} /></div>
-            <span className={styles.brandName}>SenVerify</span>
+            <div className={styles.logo}>
+              <MdVerified size={32} />
+              <span>SenVerify</span>
+            </div>
+            <h1 className={styles.title}>
+              Créez votre compte<br />
+              et commencez à<br />
+              <span className={styles.gradient}>vérifier vos documents</span>
+            </h1>
+            <p className={styles.description}>
+              Rejoignez plus de 5000 utilisateurs qui nous font confiance
+              pour la vérification de leurs documents administratifs.
+            </p>
           </div>
-          <h1 className={styles.heroTitle}>Creez votre compte<br /><span className={styles.heroAccent}>client</span><br />gratuitement</h1>
-          <p className={styles.heroDesc}>Soumettez et verifiez vos documents administratifs en quelques secondes.</p>
-          <div className={styles2.infoBox}>
-            <div className={styles2.infoItem}>
-              <span>👤</span>
+          
+          <div className={styles.benefits}>
+            <div className={styles.benefitItem}>
+              <div className={styles.benefitIcon}>✓</div>
               <div>
-                <strong>Compte Client</strong>
-                <p>Soumettez vos documents et consultez vos resultats</p>
+                <strong>Vérifications illimitées</strong>
+                <p>Analysez autant de documents que vous voulez</p>
               </div>
             </div>
-            <div className={styles2.infoItem}>
-              <span>🔒</span>
+            <div className={styles.benefitItem}>
+              <div className={styles.benefitIcon}>📊</div>
               <div>
-                <strong>Compte Agent</strong>
-                <p>Cree par l administrateur uniquement</p>
+                <strong>Historique complet</strong>
+                <p>Accédez à toutes vos vérifications passées</p>
+              </div>
+            </div>
+            <div className={styles.benefitItem}>
+              <div className={styles.benefitIcon}>🔒</div>
+              <div>
+                <strong>Sécurité garantie</strong>
+                <p>Vos données sont chiffrées et protégées</p>
+              </div>
+            </div>
+            <div className={styles.benefitItem}>
+              <div className={styles.benefitIcon}>🚀</div>
+              <div>
+                <strong>Support prioritaire</strong>
+                <p>Assistance réactive en cas de besoin</p>
               </div>
             </div>
           </div>
         </div>
-      </div>
-      <div className={styles.right}>
-        <div className={styles.formCard}>
-          <div className={styles.formHeader}>
-            <h2>Inscription Client</h2>
-            <p>Acces gratuit et immediat</p>
+        
+        <div className={styles.rightPanel}>
+          <div className={styles.formCard}>
+            <div className={styles.formHeader}>
+              <h2>Inscription</h2>
+              <p>Créez votre compte gratuitement</p>
+            </div>
+            
+            <form onSubmit={handleSubmit} className={styles.form}>
+              <div className={styles.inputGroup}>
+                <label>Nom complet</label>
+                <div className={styles.inputWrapper}>
+                  <MdPerson className={styles.inputIcon} size={18} />
+                  <input
+                    type="text"
+                    name="full_name"
+                    placeholder="Moussa NIANG"
+                    value={formData.full_name}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+              </div>
+              
+              <div className={styles.inputGroup}>
+                <label>Email</label>
+                <div className={styles.inputWrapper}>
+                  <MdEmail className={styles.inputIcon} size={18} />
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="vous@exemple.sn"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+              </div>
+              
+              <div className={styles.inputGroup}>
+                <label>Mot de passe</label>
+                <div className={styles.inputWrapper}>
+                  <MdLock className={styles.inputIcon} size={18} />
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    name="password"
+                    placeholder="••••••••"
+                    value={formData.password}
+                    onChange={handleChange}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className={styles.eyeBtn}
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? <MdVisibilityOff size={18} /> : <MdVisibility size={18} />}
+                  </button>
+                </div>
+              </div>
+              
+              <div className={styles.inputGroup}>
+                <label>Organisation (optionnel)</label>
+                <div className={styles.inputWrapper}>
+                  <MdBusiness className={styles.inputIcon} size={18} />
+                  <input
+                    type="text"
+                    name="organization"
+                    placeholder="Entreprise / Structure"
+                    value={formData.organization}
+                    onChange={handleChange}
+                  />
+                </div>
+              </div>
+              
+              <div className={styles.infoBox}>
+                <div className={styles.infoIcon}>👤</div>
+                <div className={styles.infoText}>
+                  Votre compte sera créé avec le rôle <strong>Client</strong>
+                </div>
+              </div>
+              
+              <Button
+                type="submit"
+                loading={loading}
+                fullWidth
+                size="lg"
+                icon={<MdPersonAdd size={18} />}
+              >
+                Créer mon compte
+              </Button>
+            </form>
+            
+            <div className={styles.loginPrompt}>
+              <p>Déjà un compte ?</p>
+              <Link to="/login" className={styles.loginLink}>
+                Se connecter
+              </Link>
+            </div>
           </div>
-          <form onSubmit={handleSubmit} className={styles.form}>
-            <div className={styles.field}>
-              <label className={styles.label}>Nom complet</label>
-              <input type="text" placeholder="Moussa NIANG" value={form.full_name} onChange={set("full_name")} required />
-            </div>
-            <div className={styles.field}>
-              <label className={styles.label}>Email</label>
-              <input type="email" placeholder="vous@exemple.sn" value={form.email} onChange={set("email")} required />
-            </div>
-            <div className={styles.field}>
-              <label className={styles.label}>Mot de passe</label>
-              <input type="password" placeholder="••••••••" value={form.password} onChange={set("password")} required />
-            </div>
-            <div className={styles.field}>
-              <label className={styles.label}>Organisation (optionnel)</label>
-              <input type="text" placeholder="Entreprise / Structure" value={form.organization} onChange={set("organization")} />
-            </div>
-            <div className={styles2.roleBadge}>
-              <span>👤</span> Votre compte sera cree avec le role <strong>Client</strong>
-            </div>
-            <Button type="submit" loading={loading} fullWidth size="lg">Creer mon compte</Button>
-          </form>
-          <p className={styles.switchLink}>Deja un compte ? <Link to="/login">Se connecter</Link></p>
         </div>
       </div>
     </div>

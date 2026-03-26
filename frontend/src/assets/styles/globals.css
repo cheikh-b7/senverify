@@ -95,3 +95,38 @@ img { max-width: 100%; display: block; }
   animation: shimmer 1.5s infinite;
   border-radius: var(--radius-md);
 }
+
+
+/* Ajoute ceci dans ton fichier CSS principal */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #f8fafc;
+}
+
+.page-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 280px; /* Largeur du sidebar */
+  min-height: 100vh;
+  background: #f8fafc;
+  transition: margin-left 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 72px;
+  }
+}
