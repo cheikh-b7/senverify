@@ -304,9 +304,9 @@ tesseract --version
 
 ---
 
-## 📜 Licence
+## 📜 MASTER
 
-MIT License
+Systeme d'Iformation
 
 ---
 
