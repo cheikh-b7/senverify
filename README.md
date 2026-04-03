@@ -1,106 +1,319 @@
 # SenVerify
 
-Plateforme de verification automatique des documents administratifs senegalais.
+**Plateforme web de vérification automatique des documents administratifs sénégalais par intelligence artificielle.**
 
-## Equipe
+---
 
-- Moussa NIANG - Chef de projet
-- Mamadou WADE - Backend
-- S. Ismaila SOUANE - Frontend
-- C. Ibrahima BITEYE - IA/ML
-- Adrien Diong GOMIS - DevOps
+## 📌 Table des matières
 
-Supervise par M. Mamadou DIAHAME - Decembre 2025
+* Présentation
+* Équipe
+* Fonctionnalités
+* Architecture
+* Stack technique
+* Prérequis
+* Installation
+* Configuration
+* Démarrage
+* Comptes par défaut
+* Rôles et permissions
+* Documents supportés
+* Pipeline IA
+* API Documentation
+* Services Docker
+* Commandes utiles
+* Conseils OCR
+* Résolution des problèmes
+* Licence
 
-## Description
+---
 
-SenVerify utilise l IA pour analyser et valider les documents officiels senegalais.
+## 📖 Présentation
 
-## Stack technique
+**SenVerify** est une plateforme web permettant la vérification automatique de documents administratifs sénégalais.
 
-- Backend : FastAPI + PostgreSQL + Redis + Celery
-- Frontend : React 18 + Vite + Zustand + Recharts
-- IA : Tesseract OCR + PaddleOCR + OpenCV + ExifTool
-- Deploiement : Docker Compose + Nginx
+Elle combine :
 
-## Documents supportes
+* Intelligence artificielle 🤖
+* OCR hybride 📄
+* Règles métier ⚖️
 
-- CNI
-- Passeport
-- NINA
-- SENELEC
-- SONES
-- Attestation
+👉 Objectif : analyser et valider un document en **moins de 30 secondes**
 
-## Interfaces
+Projet académique – Méthodologie de Développement Logiciel
+Supervisé par **M. Mamadou DIAHAME** (2025)
 
-- Admin : dashboard, stats, gestion utilisateurs, rapports PDF
-- Agent : verification, validation manuelle, commentaires
-- Client : soumission documents, consultation resultats
+---
 
-## Pipeline IA
+## 👥 Équipe
 
-1. Detection YOLO
-2. Pretraitement OpenCV
-3. OCR Hybride Tesseract + PaddleOCR
-4. Classification EfficientNet
-5. Extraction regex
-6. Analyse EXIF
-7. Validation metier
-8. Score SHA-256
+| Membre             | Rôle                           |
+| ------------------ | ------------------------------ |
+| Moussa NIANG       | Chef de projet / Dev principal |
+| Mamadou WADE       | Backend                        |
+| S. Ismaila SOUANE  | Frontend                       |
+| C. Ibrahima BITEYE | IA / Machine Learning          |
+| Adrien Diong GOMIS | DevOps / Docker                |
 
-## Installation
+---
 
-Prerequis : Docker Desktop
+## 🚀 Fonctionnalités
 
-Demarrage :
+### 🔍 Pipeline IA
 
-    git clone https://github.com/votre-username/senverify.git
-    cd senverify
-    docker-compose up -d --build
+* YOLO : détection des zones
+* EfficientNet : classification
+* OCR hybride : Tesseract + PaddleOCR
+* OpenCV : prétraitement image
+* ExifTool : détection fraude
+* Regex : validation des champs
+* SHA-256 : intégrité document
 
-Acces :
-- Application : http://localhost
-- API Docs : http://localhost:8000/api/docs
+---
 
-## Comptes par defaut
+### 👤 Interfaces
 
-| Email | Mot de passe | Role |
-|---|---|---|
-| admin@senverify.sn | Admin@1234 | Admin |
-| agent@senverify.sn | Agent@1234 | Agent |
-| client@senverify.sn | Client@1234 | Client |
+* **Admin**
 
-## Roles et permissions
+  * Dashboard complet
+  * Gestion utilisateurs
+  * Statistiques + PDF
 
-| Fonctionnalite | Admin | Agent | Client |
-|---|---|---|---|
-| Voir tous les documents | oui | oui | non |
-| Uploader des documents | oui | oui | oui |
-| Valider/Rejeter | oui | oui | non |
-| Creer des agents | oui | non | non |
-| Export PDF | oui | oui | oui |
-| Statistiques globales | oui | non | non |
+* **Agent**
 
-## Services Docker
+  * Vérification documents
+  * Validation manuelle
 
-| Service | Port | Description |
-|---|---|---|
-| senverify_db | 5433 | PostgreSQL |
-| senverify_redis | 6380 | Redis |
-| senverify_backend | 8000 | FastAPI |
-| senverify_frontend | 3000 | React |
-| senverify_nginx | 80 | Nginx |
+* **Client**
 
-## Commandes utiles
+  * Upload documents
+  * Historique
 
-    docker-compose up -d
-    docker-compose restart backend
-    docker logs senverify_backend -f
-    docker-compose down
+---
 
-## Licence
+### 📊 Autres fonctionnalités
 
-MIT License - 2025 SenVerify
+* Export PDF (ReportLab)
+* Graphiques (Recharts)
+* Notifications temps réel
+* Authentification JWT
+* Reverse proxy Nginx
 
-Developpe par l equipe SenVerify - Dakar, Senegal
+---
+
+## 🏗️ Architecture
+
+```bash
+senverify/
+├── backend/
+├── frontend/
+├── docker/
+├── docker-compose.yml
+├── .env
+└── README.md
+```
+
+---
+
+## ⚙️ Stack technique
+
+### Backend
+
+* Python 3.11
+* FastAPI
+* PostgreSQL
+* Redis + Celery
+* SQLAlchemy
+* JWT
+
+### IA
+
+* Tesseract OCR
+* PaddleOCR
+* OpenCV
+* YOLO
+* EfficientNet
+
+### Frontend
+
+* React 18
+* Vite
+* Zustand
+* Axios
+* Recharts
+
+### Infra
+
+* Docker
+* Nginx
+
+---
+
+## 📋 Prérequis
+
+* Docker Desktop
+* Git
+
+Optionnel :
+
+* Node.js
+* Python
+
+---
+
+## ⚡ Installation
+
+### 1. Cloner
+
+```bash
+git clone https://github.com/votre-username/senverify.git
+cd senverify
+```
+
+---
+
+### 2. Configurer `.env`
+
+```env
+POSTGRES_DB=senverify
+POSTGRES_USER=senverify_user
+POSTGRES_PASSWORD=senverify_pass_2025
+DATABASE_URL=postgresql://senverify_user:senverify_pass_2025@db:5432/senverify
+REDIS_URL=redis://redis:6379/0
+SECRET_KEY=cle_secrete
+```
+
+---
+
+### 3. Lancer Docker
+
+```bash
+docker-compose up -d --build
+```
+
+---
+
+## ▶️ Démarrage
+
+| URL                            | Description |
+| ------------------------------ | ----------- |
+| http://localhost               | App         |
+| http://localhost:3000          | Frontend    |
+| http://localhost:8000          | API         |
+| http://localhost:8000/api/docs | Swagger     |
+
+---
+
+## 🔐 Comptes par défaut
+
+| Email                                             | Password   | Role   |
+| ------------------------------------------------- | ---------- | ------ |
+| [admin@senverify.sn](mailto:admin@senverify.sn)   | Admin1234  | Admin  |
+| [agent@senverify.sn](mailto:agent@senverify.sn)   | Agent1234  | Agent  |
+| [client@senverify.sn](mailto:client@senverify.sn) | Client1234 | Client |
+
+⚠️ Changer en production
+
+---
+
+## 👮 Rôles
+
+| Action    | Admin | Agent | Client |
+| --------- | ----- | ----- | ------ |
+| Voir docs | ✔     | ✔     | ❌      |
+| Upload    | ✔     | ✔     | ✔      |
+| Valider   | ✔     | ✔     | ❌      |
+
+---
+
+## 📄 Documents supportés
+
+* CNI
+* Passeport
+* NINA
+* Factures SENELEC / SONES
+* Attestation
+
+---
+
+## 🤖 Pipeline IA
+
+```text
+Upload → YOLO → OpenCV → OCR → Classification → Extraction → EXIF → Validation → Score
+```
+
+---
+
+## 🔗 API
+
+* `POST /auth/login`
+* `POST /documents/upload`
+* `GET /documents`
+* `GET /reports/stats`
+
+👉 Docs : `/api/docs`
+
+---
+
+## 🐳 Docker
+
+| Service    | Port |
+| ---------- | ---- |
+| PostgreSQL | 5433 |
+| Redis      | 6380 |
+| Backend    | 8000 |
+| Frontend   | 3000 |
+
+---
+
+## 🛠️ Commandes utiles
+
+```bash
+docker-compose up -d
+docker-compose down
+docker logs senverify_backend -f
+```
+
+---
+
+## 📸 Conseils OCR
+
+✔️ Bonne lumière
+✔️ Document clair
+✔️ Image nette
+
+❌ Flou
+❌ Ombres
+❌ Document plié
+
+---
+
+## ⚠️ Problèmes fréquents
+
+### Backend ne démarre pas
+
+```bash
+docker logs senverify_backend
+```
+
+### OCR ne marche pas
+
+```bash
+tesseract --version
+```
+
+---
+
+## 📜 Licence
+
+MIT License
+
+---
+
+## ❤️ Remerciements
+
+* M. Mamadou DIAHAME
+* Université
+
+---
+
